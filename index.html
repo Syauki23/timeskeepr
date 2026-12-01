@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SMART REMINDER</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="logo"><span class="mark"></span>SMART REMINDER</div>
+      <div class="top-r">
+        <span id="status" class="pill s-ready">READY</span>
+        <button id="btnTheme" class="ghost" title="Ganti tema">
+          Mode Gelap
+        </button>
+        <button
+          id="btnPresent"
+          class="ghost"
+          title="Buka jam besar di layar kedua"
+        >
+          Layar Presentasi
+        </button>
+        <button id="btnFull" class="ghost" title="Layar penuh">
+          Layar Penuh
+        </button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="card timer-card">
+        <div id="clock" class="clock" aria-live="off">00:00:00</div>
+        <p id="next" class="next">Belum ada jadwal berikutnya</p>
+        <div class="ctrl">
+          <button id="btnStart" class="btn primary">Start</button>
+          <button id="btnPause" class="btn" disabled>Pause</button>
+          <button id="btnStop" class="btn" disabled>Stop</button>
+          <button id="btnReset" class="btn danger">Reset</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Jadwal alarm</h2>
+        <div class="form">
+          <label
+            >Jam<input id="inH" type="number" min="0" max="99" value="0"
+          /></label>
+          <label
+            >Menit<input id="inM" type="number" min="0" max="59" value="0"
+          /></label>
+          <label
+            >Detik<input id="inS" type="number" min="0" max="59" value="0"
+          /></label>
+          <label class="grow"
+            >Nama pengingat (opsional)<input
+              id="inL"
+              type="text"
+              maxlength="40"
+              placeholder="Contoh: Cek hasil"
+          /></label>
+        </div>
+        <div class="row">
+          <button id="btnAdd" class="btn primary">Tambah jadwal</button>
+          <button id="btnCancel" class="btn" hidden>Batal edit</button>
+          <button id="btnClear" class="btn danger-o">Hapus semua</button>
+          <label
+            style="
+              flex-direction: row;
+              align-items: center;
+              gap: 8px;
+              cursor: pointer;
+            "
+          >
+            <input id="inSeq" type="checkbox" style="width: auto" /> Mode
+            Berantai
+          </label>
+        </div>
+        <p id="msg" class="msg" role="alert"></p>
+        <ul id="list" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Suara</h2>
+        <label class="field"
+          >Jenis suara
+          <select id="selSound">
+            <option value="digital">🔊 Digital Beep</option>
+            <option value="classic">⏰ Classic Alarm</option>
+            <option value="soft">🔔 Soft Notification</option>
+            <option value="buzzer">📢 Buzzer Keras</option>
+            <option value="chime">🎵 Chime Melodis</option>
+            <option value="siren">🚨 Sirine</option>
+            <option value="bell">🔔 Lonceng Gereja</option>
+            <option value="trumpet">🎺 Fanfare Trompet</option>
+            <option value="birds">🐦 Kicau Burung</option>
+            <option value="marimba">🎶 Marimba</option>
+            <option value="emergency">🆘 Emergency Alert</option>
+            <option value="gong">🥁 Gong</option>
+          </select>
+        </label>
+        <label class="field"
+          >Volume <b id="volVal">70%</b>
+          <input id="vol" type="range" min="0" max="100" value="70" />
+        </label>
+        <div class="row">
+          <button id="btnTest" class="btn">Test Sound</button>
+          <button id="btnMute" class="btn">Stop Sound</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Riwayat</h2>
+        <ul id="hist" class="list">
+          <li class="empty">Belum ada alarm yang berbunyi.</li>
+        </ul>
+      </section>
+    </main>
+
+    <div id="modal" class="modal" hidden>
+      <div
+        class="dialog"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="mTitle"
+      >
+        <div class="ring"></div>
+        <h3 id="mTitle">Pengingat</h3>
+        <p id="mTime" class="m-time">00:00:00</p>
+        <div class="row c">
+          <button id="mClose" class="btn primary">Tutup notifikasi</button>
+          <button id="mMute" class="btn">Matikan suara</button>
+        </div>
+      </div>
+    </div>
+    <div id="confirm" class="modal" hidden>
+      <div
+        class="dialog"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="cText"
+      >
+        <h3 id="cText">Yakin?</h3>
+        <div class="row c" style="margin-top: 20px">
+          <button id="cYes" class="btn primary">Ya, lanjutkan</button>
+          <button id="cNo" class="btn">Batal</button>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
